@@ -1,0 +1,7 @@
+**/jsconfig.json
+**/.eslintrc.json
+__tests__/**
+**/*.test.js
+**/*.test.js-meta.xml
+**/pruebaLWC.js-meta.xml
+**/pruebaLWC/__tests__/**

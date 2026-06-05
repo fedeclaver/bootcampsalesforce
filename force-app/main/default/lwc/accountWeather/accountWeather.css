@@ -1,0 +1,72 @@
+/* Badge: condición adversa — fondo rojo claro */
+.badge-adverso {
+    display: flex;
+    align-items: center;
+    background-color: #fce4e4;
+    border: 1px solid #e74c3c;
+    border-radius: 4px;
+    padding: 0.5rem 0.75rem;
+    color: #c0392b;
+    font-weight: 700;
+    font-size: 0.875rem;
+}
+
+/* Badge: condición normal — fondo verde claro */
+.badge-normal {
+    display: flex;
+    align-items: center;
+    background-color: #e6f4ea;
+    border: 1px solid #27ae60;
+    border-radius: 4px;
+    padding: 0.5rem 0.75rem;
+    color: #1e8449;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+/* Texto descriptivo del motivo adverso */
+.motivo-text {
+    color: #c0392b;
+    font-size: 0.8125rem;
+    margin-top: 0.3rem;
+    padding-left: 0.25rem;
+}
+
+/* Temperatura grande centrada */
+.temperatura-main {
+    display: flex;
+    align-items: flex-end;
+    margin-top: 0.75rem;
+}
+
+.temp-valor {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #0176d3;
+    line-height: 1;
+}
+
+/* Grilla de detalles (viento, lluvia) */
+.weather-details {
+    border-top: 1px solid #e0e0e0;
+    padding-top: 0.75rem;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.2rem 0;
+    font-size: 0.875rem;
+    color: #3e3e3c;
+}
+
+/* Aviso de coordenadas faltantes */
+.aviso-coordenadas {
+    display: flex;
+    align-items: flex-start;
+    background-color: #fef3c7;
+    border: 1px solid #f59e0b;
+    border-radius: 4px;
+    color: #92400e;
+}

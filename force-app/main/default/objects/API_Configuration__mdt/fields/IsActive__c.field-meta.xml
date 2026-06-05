@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IsActive__c</fullName>
+    <description>Indica si el servicio está habilitado. Poner en false para suspender las llamadas a ese servicio sin necesidad de modificar o deployar código Apex.</description>
+    <externalId>false</externalId>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Is Active</label>
+    <required>false</required>
+    <defaultValue>true</defaultValue>
+    <type>Checkbox</type>
+</CustomField>

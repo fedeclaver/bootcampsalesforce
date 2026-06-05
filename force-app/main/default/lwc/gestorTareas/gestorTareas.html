@@ -1,0 +1,46 @@
+<template>
+    <lightning-card title="Gestor de Tareas" icon-name="standard:task">
+        <div class="slds-p-around_medium">
+            <!-- Sección de Entrada -->
+            <div class="slds-grid slds-gutters slds-var-m-bottom_medium slds-wrap">
+                <div class="slds-col slds-size_2-of-3">
+                    <lightning-input
+                        type="text"
+                        label="Nombre de la tarea"
+                        name="nombre"
+                        value={tareaTemp.nombre}
+                        onchange={handleFormChange}>
+                    </lightning-input>
+
+                    <lightning-combobox
+                        label="Estado"
+                        name="estado"
+                        value={tareaTemp.estado}
+                        options={estadoOptions}
+                        onchange={handleFormChange}>
+                    </lightning-combobox>
+
+                    <lightning-input
+                        type="date"
+                        label="Fecha vencimiento"
+                        name="fecha"
+                        value={tareaTemp.fecha}
+                        onchange={handleFormChange}>
+                    </lightning-input>
+                </div>
+
+                <div class="slds-col slds-size_1-of-3 slds-align-bottom">
+                    <lightning-button
+                        label="Agregar"
+                        variant="brand"
+                        onclick={agregarTarea}>
+                    </lightning-button>
+                </div>
+            </div>
+
+        </div>
+        <c-data-table-tareas tareas={tareasDataTable}></c-data-table-tareas>
+    </lightning-card>
+
+
+</template>

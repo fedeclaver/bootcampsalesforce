@@ -1,0 +1,15 @@
+<template>
+
+<lightning-card title="lista de Tareas" icon-name="standard:task">
+    
+            <div style="height: 300px;">
+                <lightning-datatable
+                    key-field="id"
+                    data={tareasDataTablelista}
+                    columns={columnas}
+                    hide-checkbox-column="true">
+                </lightning-datatable>
+            </div>
+     </lightning-card>
+  
+</template>
