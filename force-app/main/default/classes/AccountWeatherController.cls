@@ -87,4 +87,42 @@ public with sharing class AccountWeatherController {
             throw new AuraHandledException(ex.getMessage());
         }
     }
+
+    /**
+     * @description Obtiene el pronóstico climático a partir de coordenadas recibidas directamente
+     *              (sin consulta SOQL). Diseñado para uso desde OmniScript, donde lat/lng
+     *              ya están disponibles en el JSON del proceso.
+     *
+     * @param  lat    Latitud decimal. Ej: -31.4201
+     * @param  lng    Longitud decimal. Ej: -64.1888
+     * @param  fecha  Fecha en formato 'YYYY-MM-DD'. Ej: '2026-06-10'
+     *
+     * @return Map<String, Object> con: esAdverso, motivo, velocidadViento, precipitacion, temperatura
+     * @throws AuraHandledException si la fecha es inválida, las coordenadas son nulas,
+     *         o si falla la consulta a Tomorrow.io.
+     */
+    @AuraEnabled(cacheable=false)
+    public static Map<String, Object> getWeatherByCoordinates(Decimal lat, Decimal lng, String fecha) {
+
+        System.debug('[AccountWeatherController] getWeatherByCoordinates | lat: ' + lat
+            + ' | lng: ' + lng + ' | fecha: ' + fecha);
+
+        // Convertir fecha String → Date (valida formato YYYY-MM-DD)
+        Date fechaInstalacion;
+        try {
+            fechaInstalacion = Date.valueOf(fecha);
+        } catch (Exception ex) {
+            throw new AuraHandledException(
+                'Formato de fecha inválido: "' + fecha + '". Se esperaba YYYY-MM-DD.'
+            );
+        }
+
+        // Delegar a WeatherService — valida lat/lng nulos internamente
+        try {
+            return WeatherService.obtenerPronosticoPorCoordenadas(lat, lng, fechaInstalacion);
+        } catch (WeatherService.WeatherException ex) {
+            System.debug('[AccountWeatherController] Error en WeatherService: ' + ex.getMessage());
+            throw new AuraHandledException(ex.getMessage());
+        }
+    }
 }
