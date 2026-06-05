@@ -107,6 +107,13 @@ public with sharing class AccountWeatherController {
         System.debug('[AccountWeatherController] getWeatherByCoordinates | lat: ' + lat
             + ' | lng: ' + lng + ' | fecha: ' + fecha);
 
+        // Validar que las coordenadas no sean nulas
+        if (lat == null || lng == null) {
+            throw new AuraHandledException(
+                'Las coordenadas de latitud y longitud no pueden ser nulas.'
+            );
+        }
+
         // Convertir fecha String → Date (valida formato YYYY-MM-DD)
         Date fechaInstalacion;
         try {
